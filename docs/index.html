@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#05070d" />
+    <meta
+      name="description"
+      content="Searchable, unofficial explorer for the reconstructed Google Antigravity agent protocol."
+    />
+    <title>Antigravity Protocol Explorer</title>
+    <link rel="stylesheet" href="./styles.css?v=0.1.0" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Antigravity Protocol Explorer home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-copy">
+            <strong>ANTIGRAVITY</strong>
+            <small>PROTOCOL EXPLORER</small>
+          </span>
+        </a>
+        <div class="stats" id="stats" aria-live="polite">
+          <span class="stat-skeleton"></span>
+          <span class="stat-skeleton"></span>
+          <span class="stat-skeleton"></span>
+        </div>
+        <div class="top-actions">
+          <button class="ghost" id="cli-button" type="button">CLI</button>
+          <span class="theme-chip">UNOFFICIAL</span>
+        </div>
+      </header>
+
+      <div class="notice">
+        <span class="notice-dot" aria-hidden="true"></span>
+        Structural wire contracts reconstructed from embedded descriptors · no vendor binaries or credentials
+      </div>
+
+      <main class="workspace">
+        <aside class="panel browser" aria-label="Protocol browser">
+          <div class="browser-head">
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input
+                id="search"
+                type="search"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Search messages, fields, packages…"
+                aria-label="Search protocol"
+              />
+              <kbd>/</kbd>
+            </div>
+            <div class="view-tabs" role="tablist" aria-label="Protocol view">
+              <button class="view-tab active" type="button" role="tab" aria-selected="true" data-view="messages">
+                Messages <span id="message-count">—</span>
+              </button>
+              <button class="view-tab" type="button" role="tab" aria-selected="false" data-view="services">
+                Services <span id="service-count">—</span>
+              </button>
+            </div>
+            <label class="select-wrap">
+              <span class="sr-only">Filter by package</span>
+              <select id="package-filter" aria-label="Filter by package">
+                <option value="">All packages</option>
+              </select>
+            </label>
+          </div>
+          <div class="result-meta" id="result-meta">Loading schema…</div>
+          <div class="message-list" id="message-list" role="listbox" aria-label="Protocol types"></div>
+          <div class="browser-foot">
+            <span id="browser-hint">Click a message to inspect fields</span>
+            <span class="foot-key">/</span>
+          </div>
+        </aside>
+
+        <section class="panel detail" id="detail" aria-live="polite">
+          <div class="loading-state">
+            <span class="spinner" aria-hidden="true"></span>
+            <p>Loading the protocol map…</p>
+          </div>
+        </section>
+
+        <aside class="panel inspector" id="inspector" aria-label="Definition inspector">
+          <div class="loading-state compact">
+            <span class="spinner" aria-hidden="true"></span>
+            <p>Waiting for a type…</p>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <span>2,882 named messages · 58 descriptor files · 16 services</span>
+        <span>Research artifact · <span class="footer-accent">not affiliated with Google</span></span>
+      </footer>
+    </div>
+
+    <dialog id="cli-dialog">
+      <div class="dialog-head">
+        <div>
+          <span class="dialog-kicker">TERMINAL</span>
+          <h2>Decode without the browser</h2>
+        </div>
+        <button class="icon-button" id="cli-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="dialog-body">
+        <p>Clone the repository and run the dependency-free decoder from its root.</p>
+        <pre><code>python3 -m antigravity_protocol --list Cascade
+python3 -m antigravity_protocol \
+  --type exa.cortex_pb.CascadeConfig \
+  --json examples/cascade_config.bin
+</code></pre>
+        <p class="dialog-note">Unknown type? Start with <code>--auto</code> and confirm the result with <code>--type</code>.</p>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js?v=0.1.0"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+syntax = "editions";
+package genai;
+
+message UserInputContent {
+optional genai.TextContent text = 10;
+optional genai.ImageContent image = 11;
+optional genai.AudioContent audio = 12;
+optional genai.DocumentContent document = 13;
+optional genai.VideoContent video = 14;
+optional genai.SlashCommand slash_command = 15;
+// oneof type: fields above with .oneof_index -> this group
+}
+message SlashCommand {
+optional string name = 1;
+}

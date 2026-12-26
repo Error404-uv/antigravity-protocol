@@ -1,0 +1,71 @@
+syntax = "proto3";
+package exa.plugin_context_pb;
+
+message ProbeRequest {
+optional int32 min_version = 1;
+optional int32 max_version = 2;
+}
+message ProbeResponse {
+optional int32 contract_version = 1;
+optional exa.plugin_context_pb.ProbeStatus status = 2;
+optional string status_message = 3;
+optional string user_help = 4;
+}
+message CandidateItem {
+optional string uri = 1;
+optional string icon_uri = 2;
+optional string label = 3;
+optional string description = 4;
+}
+message ContextProviderDefinition {
+optional string trigger = 1;
+optional string label = 2;
+optional string icon_uri = 3;
+repeated string command = 4;
+optional int32 debounce_ms = 5;
+repeated string options = 6;
+repeated string uri_patterns = 7;
+optional bool persistent = 8;
+// oneof _debounce_ms: fields above with .oneof_index -> this group
+}
+message AntigravityPluginExtension {
+repeated exa.plugin_context_pb.AntigravityPluginExtension.ContextProvidersEntry context_providers = 1;
+}
+message SearchRequest {
+optional string query = 1;
+optional string page_token = 2;
+}
+message SearchResponse {
+optional bool ok = 1;
+optional string error_message = 2;
+repeated exa.plugin_context_pb.CandidateItem items = 3;
+optional int32 cache_ttl_seconds = 4;
+optional string next_page_token = 5;
+}
+message ResolveUriRequest {
+optional string uri = 1;
+}
+message ResolveUriResponse {
+optional bool ok = 1;
+optional string error_message = 2;
+optional exa.plugin_context_pb.CandidateItem item = 3;
+}
+enum ContractVersion {
+  CONTRACT_VERSION_UNSPECIFIED = 0;
+  CONTRACT_VERSION_CURRENT = 1;
+}
+
+enum ProbeStatus {
+  PROBE_STATUS_UNSPECIFIED = 0;
+  PROBE_STATUS_OK = 1;
+  PROBE_STATUS_UNAUTHENTICATED = 2;
+  PROBE_STATUS_APPLICATION_VERSION_TOO_LOW = 3;
+  PROBE_STATUS_PLUGIN_VERSION_TOO_LOW = 4;
+  PROBE_STATUS_ERROR = 5;
+}
+
+service ContextProviderService {
+  rpc Probe(exa.plugin_context_pb.ProbeRequest) returns (exa.plugin_context_pb.ProbeResponse);
+  rpc Search(exa.plugin_context_pb.SearchRequest) returns (exa.plugin_context_pb.SearchResponse);
+  rpc ResolveUri(exa.plugin_context_pb.ResolveUriRequest) returns (exa.plugin_context_pb.ResolveUriResponse);
+}

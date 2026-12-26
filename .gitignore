@@ -1,0 +1,20 @@
+# Local captures, credentials, and generated build output are never published.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+*.log
+captures/
+evidence/
+node_modules/
+dist/
+*.egg-info/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

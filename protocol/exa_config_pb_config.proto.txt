@@ -1,0 +1,44 @@
+syntax = "proto3";
+package exa.config_pb;
+
+message UserConfig {
+repeated exa.config_pb.UserConfig.SidecarsEntry sidecars = 1;
+optional jetbox_state_pb.UserSettings user_settings = 2;
+repeated exa.config_pb.UserConfig.PluginsEntry plugins = 3;
+optional exa.config_pb.ConversationGroupRegistry conversation_groups = 4;
+repeated exa.config_pb.UserConfig.SkillsEntry skills = 5;
+// oneof _conversation_groups: fields above with .oneof_index -> this group
+}
+message ConversationGroupRegistry {
+repeated exa.config_pb.ConversationGroupRegistry.GroupsEntry groups = 1;
+}
+message ConversationGroupConfig {
+optional string name = 1;
+optional int32 sort_order = 2;
+optional exa.config_pb.ConversationGroupSortMode sort_mode = 3;
+repeated string conversation_ids = 4;
+// oneof _name: fields above with .oneof_index -> this group
+// oneof _sort_order: fields above with .oneof_index -> this group
+// oneof _sort_mode: fields above with .oneof_index -> this group
+}
+message PluginUserConfig {
+optional bool enabled = 1;
+optional exa.cortex_pb.MarketplaceInstall installed_from = 2;
+repeated exa.config_pb.PluginUserConfig.McpEntry mcp = 3;
+// oneof _enabled: fields above with .oneof_index -> this group
+// oneof _installed_from: fields above with .oneof_index -> this group
+}
+message PluginMcpUserConfig {
+repeated exa.config_pb.PluginMcpUserConfig.VariablesEntry variables = 1;
+}
+message SkillUserConfig {
+optional exa.cortex_pb.MarketplaceInstall installed_from = 1;
+// oneof _installed_from: fields above with .oneof_index -> this group
+}
+enum ConversationGroupSortMode {
+  CONVERSATION_GROUP_SORT_MODE_UNSPECIFIED = 0;
+  CONVERSATION_GROUP_SORT_MODE_CUSTOM = 1;
+  CONVERSATION_GROUP_SORT_MODE_LAST_UPDATED = 2;
+  CONVERSATION_GROUP_SORT_MODE_DATE_CREATED = 3;
+  CONVERSATION_GROUP_SORT_MODE_LAST_USER_PROMPT = 4;
+}

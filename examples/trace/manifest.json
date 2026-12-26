@@ -1,0 +1,24 @@
+{
+  "name": "read-file-end-to-end",
+  "description": "Synthetic hook and trajectory messages for a single read_file tool step.",
+  "steps": [
+    {
+      "file": "01-pre-tool.bin",
+      "type": "exa.hooks_pb.HookArgs",
+      "phase": "before_tool",
+      "label": "Pre-tool hook requests read_file"
+    },
+    {
+      "file": "02-tool-result.bin",
+      "type": "exa.hooks_pb.PostToolHookArgs",
+      "phase": "after_tool",
+      "label": "Tool returns file content"
+    },
+    {
+      "file": "03-step-outline.bin",
+      "type": "exa.cortex_pb.CortexStepOutline",
+      "phase": "trajectory_step",
+      "label": "Cascade records the step"
+    }
+  ]
+}

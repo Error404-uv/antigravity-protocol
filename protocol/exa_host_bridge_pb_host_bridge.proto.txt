@@ -1,0 +1,35 @@
+syntax = "proto3";
+package exa.host_bridge_pb;
+
+message GetUpdateStatusRequest {
+}
+message GetUpdateStatusResponse {
+optional exa.host_bridge_pb.UpdateStatus status = 1;
+}
+message UpdateStatus {
+optional string current_version = 1;
+optional string latest_version = 2;
+optional bool update_available = 3;
+}
+message ApplyUpdateRequest {
+}
+message ApplyUpdateResponse {
+optional bool accepted = 1;
+}
+message GetOAuthTokenRequest {
+}
+message GetOAuthTokenResponse {
+optional exa.host_bridge_pb.OAuthTokenInfo token_info = 1;
+}
+message OAuthTokenInfo {
+optional string access_token = 1;
+optional string token_type = 2;
+optional string refresh_token = 3;
+optional google.protobuf.Timestamp expiry = 4;
+optional bool is_gcp_tos = 6;
+}
+service HostBridgeService {
+  rpc GetUpdateStatus(exa.host_bridge_pb.GetUpdateStatusRequest) returns (exa.host_bridge_pb.GetUpdateStatusResponse);
+  rpc ApplyUpdate(exa.host_bridge_pb.ApplyUpdateRequest) returns (exa.host_bridge_pb.ApplyUpdateResponse);
+  rpc GetOAuthToken(exa.host_bridge_pb.GetOAuthTokenRequest) returns (exa.host_bridge_pb.GetOAuthTokenResponse);
+}

@@ -1,0 +1,43 @@
+syntax = "editions";
+package genai;
+
+message UserTimeout {
+}
+message ElicitationPreamble {
+repeated genai.Content content = 1;
+}
+message ElicitationChoice {
+optional string label = 1;
+repeated genai.Content display = 2;
+}
+message ConfirmationRequest {
+optional genai.ElicitationChoice positive_choice = 1;
+optional genai.ElicitationChoice negative_choice = 2;
+}
+message MultipleChoiceRequest {
+repeated genai.ElicitationChoice choices = 1;
+optional bool allow_multiple_selections = 2;
+}
+message ConfirmationResponse {
+optional bool is_confirmed = 1;
+}
+message MultipleChoiceResponse {
+repeated string selected_choice_labels = 1;
+optional genai.ContentList user_input = 2;
+}
+message ElicitationCallStep {
+optional genai.ConfirmationRequest confirmation_request = 3;
+optional genai.MultipleChoiceRequest multiple_choice_request = 5;
+optional string elicitation_id = 1;
+optional genai.ElicitationPreamble preamble = 2;
+optional google.protobuf.Duration timeout_duration = 4;
+// oneof type: fields above with .oneof_index -> this group
+}
+message ElicitationResultStep {
+optional genai.ContentList user_input = 2;
+optional genai.UserTimeout user_timeout = 3;
+optional genai.ConfirmationResponse confirmation = 4;
+optional genai.MultipleChoiceResponse multiple_choice = 5;
+optional string elicitation_id = 1;
+// oneof type: fields above with .oneof_index -> this group
+}

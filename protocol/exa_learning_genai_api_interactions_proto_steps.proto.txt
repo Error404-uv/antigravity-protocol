@@ -1,0 +1,311 @@
+syntax = "editions";
+package genai;
+
+message StepList {
+repeated genai.Step steps = 1;
+}
+message StepMetadata {
+  enum ContentStatus {
+    CONTENT_STATUS_UNSPECIFIED = 0;
+    CONTENT_STATUS_FALLBACK_MESSAGE = 1;
+    CONTENT_STATUS_BLOCKED_CONTENT = 2;
+  }
+optional genai.StepMetadata.ContentStatus content_status = 1;
+}
+message Step {
+optional genai.ContentStep content = 12;
+optional genai.ThoughtStep thought = 3;
+optional genai.ToolCallStep tool_call = 4;
+optional genai.ToolResultStep tool_result = 5;
+optional genai.ElicitationCallStep elicitation_call = 13;
+optional genai.ElicitationResultStep elicitation_result = 14;
+optional genai.CompactionStep compaction = 11;
+optional genai.UserInputStep user_input = 1;
+optional genai.ModelOutputStep model_output = 2;
+optional genai.LegacyTextContent text = 6;
+optional genai.LegacyImageContent image = 7;
+optional genai.LegacyAudioContent audio = 8;
+optional genai.LegacyDocumentContent document = 9;
+optional genai.LegacyVideoContent video = 10;
+optional string description = 16;
+// oneof type: fields above with .oneof_index -> this group
+}
+message ContentStep {
+optional string role = 1;
+repeated genai.Content content = 2;
+}
+message ThoughtStep {
+optional bytes signature = 1;
+repeated genai.Content summary = 2;
+}
+message CompactionStep {
+optional bytes signature = 1;
+}
+message ToolCallStep {
+optional genai.FunctionCallStep function_call = 3;
+optional genai.CodeExecutionCallStep code_execution_call = 4;
+optional genai.UrlContextCallStep url_context_call = 5;
+optional genai.McpServerToolCallStep mcp_server_tool_call = 6;
+optional genai.GoogleSearchCallStep google_search_call = 7;
+optional genai.FileSearchCallStep file_search_call = 8;
+optional genai.GoogleMapsCallStep google_maps_call = 9;
+optional genai.FindFileCallStep find_file_call = 12;
+optional genai.ListDirectoryCallStep list_directory_call = 13;
+optional genai.SearchDirectoryCallStep search_directory_call = 14;
+optional genai.ViewFileCallStep view_file_call = 15;
+optional genai.EditFileCallStep edit_file_call = 16;
+optional genai.GenerateImageCallStep generate_image_call = 17;
+optional genai.ProcessingCallStep processing_call = 18;
+optional genai.SkillLookupCallStep skill_lookup_call = 19;
+optional string id = 1;
+optional bytes signature = 2;
+// oneof type: fields above with .oneof_index -> this group
+}
+message ToolResultStep {
+optional genai.FunctionResultStep function_result = 3;
+optional genai.CodeExecutionResultStep code_execution_result = 4;
+optional genai.UrlContextResultStep url_context_result = 5;
+optional genai.GoogleSearchResultStep google_search_result = 6;
+optional genai.McpServerToolResultStep mcp_server_tool_result = 7;
+optional genai.FileSearchResultStep file_search_result = 8;
+optional genai.GoogleMapsResultStep google_maps_result = 9;
+optional genai.FindFileResultStep find_file_result = 12;
+optional genai.ListDirectoryResultStep list_directory_result = 13;
+optional genai.SearchDirectoryResultStep search_directory_result = 14;
+optional genai.ViewFileResultStep view_file_result = 18;
+optional genai.EditFileResultStep edit_file_result = 15;
+optional genai.GenerateImageResultStep generate_image_result = 16;
+optional genai.ProcessingResultStep processing_result = 17;
+optional genai.SkillLookupResultStep skill_lookup_result = 19;
+optional string call_id = 1;
+optional bytes signature = 2;
+optional string error = 20;
+// oneof type: fields above with .oneof_index -> this group
+}
+message FunctionCallStep {
+optional string name = 1;
+optional genai.Struct arguments = 2;
+}
+message CodeExecutionCallStep {
+  message CodeExecutionCallStepArguments {
+    enum Language {
+      LANGUAGE_UNSPECIFIED = 0;
+      PYTHON = 1;
+      BASH = 2;
+    }
+  optional genai.CodeExecutionCallStep.CodeExecutionCallStepArguments.Language language = 1;
+  optional string code = 2;
+  }
+optional genai.CodeExecutionCallStep.CodeExecutionCallStepArguments arguments = 1;
+}
+message UrlContextCallStep {
+  message UrlContextCallStepArguments {
+  repeated string urls = 1;
+  }
+optional genai.UrlContextCallStep.UrlContextCallStepArguments arguments = 1;
+}
+message McpServerToolCallStep {
+optional string name = 1;
+optional string server_name = 2;
+optional genai.Struct arguments = 3;
+}
+message GoogleSearchCallStep {
+  message GoogleSearchCallStepArguments {
+  repeated string queries = 1;
+  }
+optional genai.GoogleSearchCallStep.GoogleSearchCallStepArguments arguments = 1;
+optional genai.GoogleSearch.SearchType search_type = 2;
+}
+message FileSearchCallStep {
+}
+message GoogleMapsCallStep {
+  message GoogleMapsCallStepArguments {
+  repeated string queries = 1;
+  }
+optional genai.GoogleMapsCallStep.GoogleMapsCallStepArguments arguments = 1;
+}
+message ProcessingCallStep {
+}
+message ProcessingResultStep {
+}
+message FunctionResultStep {
+optional string name = 2;
+optional bool is_error = 3;
+optional genai.Value result = 7;
+}
+message CodeExecutionResultStep {
+optional string result = 1;
+optional bool is_error = 2;
+optional int32 exit_code = 3;
+}
+message UrlContextResultStep {
+  message UrlContextResultItem {
+    enum Status {
+      STATUS_UNSPECIFIED = 0;
+      SUCCESS = 1;
+      ERROR = 2;
+      PAYWALL = 3;
+      UNSAFE = 4;
+    }
+  optional string url = 1;
+  optional genai.UrlContextResultStep.UrlContextResultItem.Status status = 2;
+  }
+repeated genai.UrlContextResultStep.UrlContextResultItem result = 1;
+optional bool is_error = 2;
+}
+message GoogleSearchResultStep {
+  message GoogleSearchResultItem {
+  optional string search_suggestions = 5;
+  }
+repeated genai.GoogleSearchResultStep.GoogleSearchResultItem result = 1;
+optional bool is_error = 2;
+}
+message McpServerToolResultStep {
+optional string name = 1;
+optional string server_name = 2;
+optional genai.Value result = 7;
+}
+message FileSearchResultStep {
+}
+message GoogleMapsResultStep {
+  message GoogleMapsResultItem {
+    message GoogleMapsResultPlaces {
+    optional string place_id = 1;
+    optional string name = 2;
+    optional string url = 3;
+    repeated genai.ReviewSnippet review_snippets = 4;
+    }
+  repeated genai.GoogleMapsResultStep.GoogleMapsResultItem.GoogleMapsResultPlaces places = 1;
+  optional string widget_context_token = 2;
+  }
+repeated genai.GoogleMapsResultStep.GoogleMapsResultItem result = 1;
+}
+message LegacyTextContent {
+optional string text = 1;
+repeated genai.TextContent.Annotation annotations = 2;
+}
+message LegacyImageContent {
+optional bytes data = 2;
+optional string uri = 3;
+optional genai.ImageContent.MimeType mime_type = 1;
+optional string mime_type_string = 8;
+optional genai.MediaResolution resolution = 4;
+// oneof data_or_uri: fields above with .oneof_index -> this group
+}
+message LegacyAudioContent {
+optional bytes data = 2;
+optional string uri = 3;
+optional genai.AudioContent.MimeType mime_type = 1;
+optional string mime_type_string = 11;
+optional int32 rate = 4;
+optional int32 channels = 5;
+optional int32 sample_rate = 6;
+// oneof data_or_uri: fields above with .oneof_index -> this group
+}
+message LegacyDocumentContent {
+optional bytes data = 2;
+optional string uri = 3;
+optional genai.DocumentContent.MimeType mime_type = 1;
+optional string mime_type_string = 6;
+// oneof data_or_uri: fields above with .oneof_index -> this group
+}
+message LegacyVideoContent {
+optional bytes data = 2;
+optional string uri = 3;
+optional genai.VideoContent.Processing processing_type = 17;
+optional genai.VideoContent.MediaProcessing processing_config = 18;
+optional genai.VideoContent.MimeType mime_type = 1;
+optional string mime_type_string = 8;
+optional genai.MediaResolution resolution = 4;
+optional string name = 16;
+// oneof data_or_uri: fields above with .oneof_index -> this group
+// oneof processing: fields above with .oneof_index -> this group
+}
+message UserInputStep {
+optional genai.ContentList content_list = 2;
+optional string content_string = 3;
+repeated genai.UserInputContent input_content = 5;
+// oneof content: fields above with .oneof_index -> this group
+}
+message ModelOutputStep {
+repeated genai.Content content = 1;
+}
+message TranscriptionStep {
+optional int32 source_index = 1;
+}
+message FindFileCallStep {
+optional string file_path = 1;
+optional string query = 2;
+}
+message FindFileResultStep {
+}
+message ListDirectoryCallStep {
+optional string directory_path = 1;
+}
+message ListDirectoryResultStep {
+  message Entry {
+  optional bool is_directory = 2;
+  optional uint64 file_size = 3;
+  optional string name = 1;
+  // oneof info: fields above with .oneof_index -> this group
+  }
+repeated genai.ListDirectoryResultStep.Entry entries = 1;
+}
+message SearchDirectoryCallStep {
+optional string directory_path = 1;
+optional string query = 2;
+}
+message SearchDirectoryResultStep {
+optional int32 num_results = 1;
+}
+message ViewFileCallStep {
+optional string file_path = 1;
+optional int32 start_line = 2;
+optional int32 end_line = 3;
+}
+message ViewFileResultStep {
+optional string error_message = 1;
+}
+message EditFileCallStep {
+optional string file_path = 1;
+}
+message EditFileResultStep {
+  message DiffLine {
+    enum LineAction {
+      LINE_ACTION_UNSPECIFIED = 0;
+      LINE_ACTION_INSERT = 1;
+      LINE_ACTION_DELETE = 2;
+      LINE_ACTION_NONE = 3;
+    }
+  optional string text = 1;
+  optional genai.EditFileResultStep.DiffLine.LineAction action = 2;
+  }
+  message DiffBlock {
+  optional int32 start_line = 1;
+  optional int32 end_line = 2;
+  repeated genai.EditFileResultStep.DiffLine lines = 3;
+  }
+repeated genai.EditFileResultStep.DiffBlock diff_block = 1;
+}
+message GenerateImageCallStep {
+optional string prompt = 1;
+repeated string image_paths = 2;
+}
+message GenerateImageResultStep {
+optional string image_name = 1;
+optional string aspect_ratio = 2;
+}
+message SkillLookupCallStep {
+  enum Operation {
+    OPERATION_UNSPECIFIED = 0;
+    OPERATION_LIST_SKILLS = 1;
+    OPERATION_LOOKUP_SKILLS = 2;
+    OPERATION_GET_SKILL_RESOURCES = 3;
+  }
+optional genai.SkillLookupCallStep.Operation operation = 1;
+repeated string requested_skill_names = 2;
+}
+message SkillLookupResultStep {
+repeated string resolved_skill_names = 1;
+optional string error_message = 2;
+}
